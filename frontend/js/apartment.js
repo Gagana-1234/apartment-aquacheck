@@ -48,11 +48,11 @@ function renderResidents(query = "") {
     const statusClass = resident.status === "Vacant" ? "vacant" : "";
     return `<tr>
       <td><span class="resident-name"><span class="resident-avatar">${escapeHTML(initials(resident.name))}</span><span><strong>${escapeHTML(resident.name)}</strong><small>${escapeHTML(resident.email)}</small></span></span></td>
-      <td class="flat-number">${escapeHTML(resident.flat)}</td>
-      <td><span class="resident-type">${escapeHTML(resident.type)}</span></td>
-      <td>${escapeHTML(resident.phone)}</td>
-      <td><span class="occupancy-tag ${statusClass}">${escapeHTML(resident.status)}</span></td>
-      <td><span class="row-actions"><button class="row-action edit-resident" data-index="${index}" aria-label="Edit ${escapeHTML(resident.name)}"><svg><use href="#i-settings"/></svg></button><button class="row-action delete delete-resident" data-index="${index}" aria-label="Delete ${escapeHTML(resident.name)}"><svg><use href="#i-close"/></svg></button></span></td>
+      <td data-label="Flat number" class="flat-number">${escapeHTML(resident.flat)}</td>
+      <td data-label="Resident type"><span class="resident-type">${escapeHTML(resident.type)}</span></td>
+      <td data-label="Contact number">${escapeHTML(resident.phone)}</td>
+      <td data-label="Occupancy"><span class="occupancy-tag ${statusClass}">${escapeHTML(resident.status)}</span></td>
+      <td data-label="Actions"><span class="row-actions"><button class="row-action edit-resident" data-index="${index}" aria-label="Edit ${escapeHTML(resident.name)}"><svg><use href="#i-settings"/></svg></button><button class="row-action delete delete-resident" data-index="${index}" aria-label="Delete ${escapeHTML(resident.name)}"><svg><use href="#i-close"/></svg></button></span></td>
     </tr>`;
   }).join("");
   byId("resident-count").textContent = normalized

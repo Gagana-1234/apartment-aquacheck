@@ -240,7 +240,7 @@ h1, h2, h3, p { margin-top: 0; }
 .occupancy-tag::before { width: 5px; height: 5px; border-radius: 50%; background: #32bc8d; content: ""; }
 .occupancy-tag.vacant { color: #e4b863; }.occupancy-tag.vacant::before { background: #e9af46; }
 .row-actions { display: flex; justify-content: flex-end; gap: 3px; }
-.row-action { display: grid; width: 26px; height: 26px; place-items: center; border: 0; border-radius: 6px; background: transparent; color: #8594a8; cursor: pointer; }
+.row-action { display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 7px; background: transparent; color: #8594a8; cursor: pointer; }
 .row-action:hover { background: rgba(255,255,255,.08); color: var(--text); }
 .row-action.delete:hover { color: #fb8b83; }
 .row-action svg { width: 13px; height: 13px; }
@@ -490,7 +490,16 @@ body.light-theme .form-field input, body.light-theme .form-field select { backgr
   .residents-heading { align-items: flex-start; flex-direction: column; }
   .resident-tools { width: 100%; }
   .table-search { flex: 1; width: auto; }
-  .resident-table { min-width: 630px; }
+  .resident-table { display: block; min-width: 0; }
+  .resident-table thead { display: none; }
+  .resident-table tbody { display: grid; gap: 8px; }
+  .resident-table tbody tr { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 10px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.018); }
+  .resident-table tbody td { display: flex; min-width: 0; align-items: center; padding: 6px 3px; border: 0; white-space: normal; }
+  .resident-table tbody td:first-child { grid-column: 1/-1; padding-bottom: 8px; }
+  .resident-table tbody td[data-label]::before { margin-right: auto; padding-right: 5px; color: var(--muted); content: attr(data-label); font-size: 7px; }
+  .resident-table tbody td[data-label="Actions"] { grid-column: 1/-1; justify-content: flex-end; margin-top: 3px; padding-top: 6px; border-top: 1px solid var(--line); }
+  .resident-table .row-actions { gap: 7px; }
+  .resident-table .row-action { width: 40px; height: 40px; border: 1px solid var(--line); background: rgba(255,255,255,.035); }
   .table-footer { font-size: 7px; }
   .visitors-security, .payment-analytics, .community-updates { grid-template-columns: 1fr; }
   .parking-overview { grid-template-columns: 1fr; gap: 13px; }
