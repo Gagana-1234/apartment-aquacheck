@@ -1,0 +1,12 @@
+.venv/
+.vscode/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+Aquwatch file.zip
+AquaWatch_Interview_Guide.html

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#101827"/>
+  <title>AquaCheck — Smart Apartment Community Management</title>
+  <meta name="description" content="AquaCheck apartment community dashboard for residents, maintenance, security, visitors, and payments."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/apartment.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 8V5a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h16v10a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V6"/><path d="M16 14h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 11 1.5-5h11L19 11M3 11h18v8H3zM5 19v2M19 19v2M6 15h.01M18 15h.01"/></symbol>
+  <symbol id="i-users-round" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m7 14 5-5 5 5M12 9v12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 2.8a2 2 0 0 1-.6 1.8L7.7 9.6a16 16 0 0 0 6.7 6.7l1.3-1.3a2 2 0 0 1 1.8-.6l2.8.5a2 2 0 0 1 1.7 2Z"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3ZM19 14l1.2 2.8L23 18l-2.8 1.2L19 22l-1.2-2.8L15 18l2.8-1.2L19 14Z"/></symbol>
+</svg>
+
+<div class="mobile-scrim" id="mobile-scrim"></div>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#dashboard" aria-label="AquaCheck home">
+    <span class="brand-mark"><svg><use href="#i-building"/></svg></span>
+    <span class="brand-name">Aqua<span>Check</span><small>COMMUNITY SUITE</small></span>
+  </a>
+  <div class="community-switch">
+    <div class="community-avatar">S</div>
+    <div class="community-details"><strong>Serenity Heights</strong><small>Apartment community</small></div>
+    <svg class="small-icon"><use href="#i-chevron"/></svg>
+  </div>
+  <div class="nav-caption">WORKSPACE</div>
+  <nav class="nav-list" aria-label="Main navigation">
+    <a class="nav-link active" href="#dashboard"><svg><use href="#i-grid"/></svg><span>Dashboard</span></a>
+    <a class="nav-link" href="#residents"><svg><use href="#i-users"/></svg><span>Residents</span><span class="nav-count">232</span></a>
+    <a class="nav-link" href="#apartments"><svg><use href="#i-building"/></svg><span>Apartments</span></a>
+    <a class="nav-link" href="#maintenance"><svg><use href="#i-wrench"/></svg><span>Maintenance</span><span class="nav-count alert-count">12</span></a>
+    <a class="nav-link" href="#visitors"><svg><use href="#i-users-round"/></svg><span>Visitors</span></a>
+    <a class="nav-link" href="#parking"><svg><use href="#i-car"/></svg><span>Parking</span></a>
+    <a class="nav-link" href="#payments"><svg><use href="#i-wallet"/></svg><span>Payments</span></a>
+    <a class="nav-link" href="#notices"><svg><use href="#i-file"/></svg><span>Notices</span></a>
+    <a class="nav-link" href="#reports"><svg><use href="#i-chart"/></svg><span>Reports</span></a>
+  </nav>
+  <div class="nav-caption nav-caption-bottom">PREFERENCES</div>
+  <a class="nav-link settings-link" href="#settings"><svg><use href="#i-settings"/></svg><span>Settings</span></a>
+  <div class="sidebar-bottom">
+    <div class="support-card"><span class="support-icon"><svg><use href="#i-sparkle"/></svg></span><strong>Need a hand?</strong><p>Our community team is here for you.</p><button type="button" class="support-button" id="support-button">Contact support <span>↗</span></button></div>
+    <div class="admin-profile">
+      <div class="profile-avatar">AM</div><div class="profile-copy"><strong>Arjun Mehta</strong><small>Community Manager</small></div>
+      <button class="icon-button profile-menu" aria-label="Open profile menu"><svg><use href="#i-more"/></svg></button>
+    </div>
+  </div>
+</aside>
+
+<main class="main-content" id="dashboard">
+  <header class="topbar">
+    <div class="topbar-left"><button class="icon-button menu-button" id="menu-button" aria-label="Open navigation"><svg><use href="#i-menu"/></svg></button><div class="breadcrumb">Workspace <span>/</span> <strong>Overview</strong></div></div>
+    <div class="topbar-actions">
+      <label class="global-search"><svg><use href="#i-search"/></svg><input id="global-search" type="search" placeholder="Search anything..." aria-label="Search dashboard"/><kbd>⌘ K</kbd></label>
+      <button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle light theme"><svg><use href="#i-sun"/></svg></button>
+      <div class="notification-wrap"><button class="icon-button notification-button" id="notification-button" aria-label="Notifications"><svg><use href="#i-bell"/></svg><i></i></button><div class="notification-popover" id="notification-popover"><strong>Notifications</strong><p><span class="notification-dot amber"></span>3 security alerts need attention</p><p><span class="notification-dot blue"></span>12 maintenance requests open</p><p><span class="notification-dot green"></span>Collection rate improved this month</p></div></div>
+      <button class="top-profile" aria-label="Account menu"><span class="top-avatar">AM</span><span class="top-profile-name">Arjun Mehta</span><svg class="small-icon"><use href="#i-chevron"/></svg></button>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <section class="welcome-row">
+      <div><p class="eyebrow"><span class="live-pulse"></span> COMMUNITY OVERVIEW <span class="eyebrow-date" id="today-date"></span></p><h1>Good morning, Arjun <span class="wave">✦</span></h1><p class="welcome-sub">Here’s what’s happening at <strong>Serenity Heights</strong> today.</p></div>
+      <button class="button button-outline" id="export-summary"><svg><use href="#i-download"/></svg> Export report</button>
+    </section>
+
+    <section class="hero-banner" aria-label="Community management introduction">
+      <div class="hero-copy"><span class="hero-chip"><svg><use href="#i-sparkle"/></svg> YOUR COMMUNITY, CONNECTED</span><h2>Smart Apartment<br/>Community Management</h2><p>Manage residents, maintenance, security, payments, visitors, and community operations from one centralized dashboard.</p><a href="#reports" class="hero-link">Explore community insights <span>→</span></a></div>
+      <div class="hero-visual" aria-hidden="true"><div class="sun-halo"></div><div class="hero-building building-back"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hero-building building-main"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="hero-building building-side"><i></i><i></i><i></i><i></i></div><div class="hero-ground"></div><span class="hero-tree tree-one"></span><span class="hero-tree tree-two"></span><span class="hero-cloud cloud-one"></span><span class="hero-cloud cloud-two"></span></div>
+      <div class="hero-stats"><div><strong>94.8%</strong><span>Occupancy rate</span></div><div><strong>4.8<span class="star">★</span></strong><span>Resident satisfaction</span></div><div><strong>98.2%</strong><span>On-time collection</span></div></div>
+    </section>
+
+    <section class="section-heading overview-heading"><div><span class="section-kicker">AT A GLANCE</span><h2>Community overview</h2></div><button class="period-select" aria-label="Select period">This month <span>⌄</span></button></section>
+    <section class="metric-grid" aria-label="Community metrics">
+      <article class="metric-card"><div class="metric-top"><span class="metric-icon blue"><svg><use href="#i-building"/></svg></span><span class="metric-trend positive"><svg><use href="#i-arrow-up"/></svg> 4.2%</span></div><p>Total Apartments</p><div class="metric-value">250 <small>units</small></div><div class="metric-bottom">Across <strong>4 residential blocks</strong></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-icon green"><svg><use href="#i-users"/></svg></span><span class="metric-trend positive"><svg><use href="#i-arrow-up"/></svg> 2.8%</span></div><p>Occupied Units</p><div class="metric-value">232 <small>/ 250</small></div><div class="metric-bottom"><span class="mini-progress"><i style="width:92.8%"></i></span><strong>92.8%</strong> occupancy</div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-icon amber"><svg><use href="#i-wrench"/></svg></span><span class="metric-trend neutral">Needs attention</span></div><p>Open Maintenance Tickets</p><div class="metric-value">12 <small>tickets</small></div><div class="metric-bottom"><strong>4 high priority</strong> · 3 due today</div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-icon rose"><svg><use href="#i-shield"/></svg></span><span class="metric-trend warning">Review required</span></div><p>Security Alerts</p><div class="metric-value">3 <small>alerts</small></div><div class="metric-bottom"><strong>1 requires immediate review</strong></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-icon teal"><svg><use href="#i-wallet"/></svg></span><span class="metric-trend positive"><svg><use href="#i-arrow-up"/></svg> 8.6%</span></div><p>Monthly Maintenance Collection</p><div class="metric-value currency">₹12,50,000</div><div class="metric-bottom">Collected of <strong>₹13,75,000</strong></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-icon violet"><svg><use href="#i-chart"/></svg></span><span class="metric-trend positive"><svg><use href="#i-arrow-up"/></svg> 3.1%</span></div><p>Utility Consumption</p><div class="metric-value">78<small>%</small></div><div class="metric-bottom">Within monthly community target</div></article>
+    </section>
+
+    <div class="content-grid apartments-maintenance">
+      <section class="panel" id="apartments"><div class="panel-heading"><div><span class="section-kicker">RESIDENTIAL SPACES</span><h2>Apartment blocks</h2></div><a href="#apartments" class="text-link">View all <span>→</span></a></div>
+        <div class="block-grid">
+          <button class="block-card" data-block="A" aria-label="View Block A statistics"><span class="block-illustration block-blue"><svg><use href="#i-building"/></svg></span><span class="block-info"><strong>Block A</strong><small>60 flats</small><span class="block-occupancy"><i><b style="width:93%"></b></i><em>56 occupied</em></span></span><svg class="block-arrow"><use href="#i-chevron"/></svg></button>
+          <button class="block-card" data-block="B" aria-label="View Block B statistics"><span class="block-illustration block-purple"><svg><use href="#i-building"/></svg></span><span class="block-info"><strong>Block B</strong><small>70 flats</small><span class="block-occupancy"><i><b style="width:93%"></b></i><em>65 occupied</em></span></span><svg class="block-arrow"><use href="#i-chevron"/></svg></button>
+          <button class="block-card" data-block="C" aria-label="View Block C statistics"><span class="block-illustration block-green"><svg><use href="#i-building"/></svg></span><span class="block-info"><strong>Block C</strong><small>50 flats</small><span class="block-occupancy"><i><b style="width:94%"></b></i><em>47 occupied</em></span></span><svg class="block-arrow"><use href="#i-chevron"/></svg></button>
+          <button class="block-card" data-block="D" aria-label="View Block D statistics"><span class="block-illustration block-orange"><svg><use href="#i-building"/></svg></span><span class="block-info"><strong>Block D</strong><small>70 flats</small><span class="block-occupancy"><i><b style="width:91%"></b></i><em>64 occupied</em></span></span><svg class="block-arrow"><use href="#i-chevron"/></svg></button>
+        </div>
+      </section>
+      <section class="panel maintenance-panel" id="maintenance"><div class="panel-heading"><div><span class="section-kicker">SERVICE & CARE</span><h2>Maintenance</h2></div><button class="button button-primary button-small" id="create-ticket"><svg><use href="#i-plus"/></svg> Create ticket</button></div>
+        <div class="ticket-stats"><div><strong>12</strong><span>Pending</span></div><div><strong>5</strong><span>In progress</span></div><div><strong>48</strong><span>Resolved</span></div></div>
+        <div class="ticket-list" id="ticket-list">
+          <article class="ticket-row"><span class="ticket-symbol ticket-amber"><svg><use href="#i-wrench"/></svg></span><div class="ticket-copy"><strong>Lift Issue <small>• Tower B</small></strong><span>Assigned to Rakesh Kumar</span></div><span class="priority-pill high">High</span><span class="status-pill in-progress">In progress</span></article>
+          <article class="ticket-row"><span class="ticket-symbol ticket-blue"><svg><use href="#i-wrench"/></svg></span><div class="ticket-copy"><strong>Water Leakage <small>• Flat A305</small></strong><span>Awaiting technician assignment</span></div><span class="priority-pill medium">Medium</span><span class="status-pill pending">Pending</span></article>
+          <article class="ticket-row"><span class="ticket-symbol ticket-green"><svg><use href="#i-wrench"/></svg></span><div class="ticket-copy"><strong>Generator Service</strong><span>Assigned to Mohan Electric</span></div><span class="priority-pill low">Low</span><span class="status-pill scheduled">Scheduled</span></article>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel residents-panel" id="residents"><div class="panel-heading residents-heading"><div><span class="section-kicker">YOUR COMMUNITY</span><h2>Residents <span class="heading-count">232 active</span></h2></div><div class="resident-tools"><label class="table-search"><svg><use href="#i-search"/></svg><input id="resident-search" type="search" placeholder="Search residents..." aria-label="Search residents"/></label><button class="button button-primary" id="add-resident"><svg><use href="#i-plus"/></svg> Add resident</button></div></div>
+      <div class="table-scroll"><table class="resident-table"><thead><tr><th>Resident</th><th>Flat number</th><th>Resident type</th><th>Contact number</th><th>Occupancy</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="resident-rows"></tbody></table></div><div class="table-footer"><span id="resident-count">Showing 5 of 232 residents</span><button type="button" class="table-more">View all residents <span>→</span></button></div>
+    </section>
+
+    <div class="content-grid visitors-security">
+      <section class="panel" id="visitors"><div class="panel-heading"><div><span class="section-kicker">GUEST MANAGEMENT</span><h2>Recent visitors</h2></div><button class="button button-outline button-small" id="visitor-checkin"><svg><use href="#i-plus"/></svg> Check in</button></div>
+        <div class="visitor-summary"><div class="visitor-live"><span></span> 3 visitors on premises</div><button id="delivery-toggle" class="delivery-toggle">Deliveries <strong>2</strong></button></div>
+        <div class="table-scroll"><table class="visitor-table"><thead><tr><th>Visitor</th><th>Purpose</th><th>Flat</th><th>Time</th><th>Approval</th><th>Status</th><th>Action</th></tr></thead><tbody id="visitor-rows"></tbody></table></div>
+      </section>
+      <section class="panel security-panel" id="security"><div class="panel-heading"><div><span class="section-kicker">SAFETY & SECURITY</span><h2>Security alerts</h2></div><button class="icon-button panel-more" aria-label="More security options"><svg><use href="#i-more"/></svg></button></div>
+        <div class="alert-list" id="security-alerts"></div><a href="#security" class="text-link alert-footer">View security center <span>→</span></a>
+      </section>
+    </div>
+
+    <section class="panel parking-panel" id="parking"><div class="panel-heading"><div><span class="section-kicker">VEHICLE ACCESS</span><h2>Parking overview</h2></div><button class="button button-outline button-small" id="parking-manage">Manage parking <svg><use href="#i-chevron"/></svg></button></div>
+      <div class="parking-overview"><div class="parking-summary"><strong>186 <small>/ 220</small></strong><span>Parking spaces occupied</span><i><b></b></i><em>34 spaces available</em></div><div class="parking-stats"><div><span>Resident vehicles</span><strong>168</strong></div><div><span>Visitor parking</span><strong>12 <small>in use</small></strong></div><div><span>EV charging bays</span><strong>6 <small>available</small></strong></div></div><div class="parking-visual"><span><svg><use href="#i-car"/></svg></span><span><svg><use href="#i-car"/></svg></span><span><svg><use href="#i-car"/></svg></span><span><svg><use href="#i-car"/></svg></span><span><svg><use href="#i-car"/></svg></span><span><svg><use href="#i-car"/></svg></span></div></div>
+    </section>
+
+    <div class="content-grid payment-analytics" id="payments">
+      <section class="panel collection-panel"><div class="panel-heading"><div><span class="section-kicker">COMMUNITY FINANCES</span><h2>Payments & collection</h2></div><button class="period-select">Monthly <span>⌄</span></button></div>
+        <div class="collection-overview"><div><span class="finance-label">Monthly collection</span><strong>₹12,50,000</strong><span class="finance-trend">↑ 8.6% <small>vs last month</small></span></div><div class="collection-rate"><div class="rate-ring"><span>91%<small>collected</small></span></div></div></div>
+        <div class="finance-mini-stats"><div><span>Outstanding dues</span><strong>₹1,25,000</strong></div><div><span>Collection rate</span><strong class="green-text">91%</strong></div></div>
+        <div class="chart-wrap revenue-chart"><canvas id="revenue-chart" aria-label="Monthly revenue collection chart"></canvas></div>
+        <div class="payment-footer"><a href="#payments" class="text-link">Payment history <span>→</span></a><button type="button" class="text-link due-button" id="due-button">Due residents <span class="due-count">18</span></button><button type="button" class="download-link" id="download-receipt"><svg><use href="#i-download"/></svg> Download receipt</button></div>
+      </section>
+      <section class="panel analytics-panel" id="reports"><div class="panel-heading"><div><span class="section-kicker">COMMUNITY INSIGHTS</span><h2>Reports & analytics</h2></div><button class="period-select">Last 6 months <span>⌄</span></button></div>
+        <div class="analytics-tabs" role="tablist"><button class="analytics-tab active" data-chart="occupancy">Occupancy</button><button class="analytics-tab" data-chart="maintenance">Maintenance</button><button class="analytics-tab" data-chart="utilities">Utilities</button></div>
+        <div class="chart-wrap analytics-chart"><canvas id="analytics-chart" aria-label="Community reports chart"></canvas></div>
+        <div class="chart-legend"><span><i class="legend-dot blue-dot"></i><span id="analytics-legend-label">Occupancy rate</span></span><span class="legend-summary"><strong id="analytics-summary">92.8%</strong><small>current</small></span></div>
+      </section>
+    </div>
+
+    <div class="content-grid community-updates">
+      <section class="panel notices-panel" id="notices"><div class="panel-heading"><div><span class="section-kicker">STAY IN THE LOOP</span><h2>Community notices</h2></div><a href="#notices" class="text-link">All notices <span>→</span></a></div>
+        <div class="notice-list">
+          <article class="notice-card"><span class="notice-icon notice-blue"><svg><use href="#i-users"/></svg></span><div><div class="notice-meta"><span class="priority-pill medium">Community</span><time>Dec 01, 2026</time></div><h3>Annual General Meeting</h3><p>Join us in the clubhouse this Saturday at 6:00 PM.</p></div></article>
+          <article class="notice-card"><span class="notice-icon notice-teal"><svg><use href="#i-sparkle"/></svg></span><div><div class="notice-meta"><span class="priority-pill low">Scheduled</span><time>Nov 29, 2026</time></div><h3>Water Tank Cleaning Schedule</h3><p>Block A and B maintenance on Dec 11, from 9 AM.</p></div></article>
+          <article class="notice-card"><span class="notice-icon notice-amber"><svg><use href="#i-sparkle"/></svg></span><div><div class="notice-meta"><span class="priority-pill high">Important</span><time>Nov 26, 2026</time></div><h3>Festival Celebration Announcement</h3><p>Save the date for our community celebration!</p></div></article>
+          <article class="notice-card"><span class="notice-icon notice-violet"><svg><use href="#i-car"/></svg></span><div><div class="notice-meta"><span class="priority-pill medium">Reminder</span><time>Nov 22, 2026</time></div><h3>Parking Regulation Update</h3><p>Updated visitor parking guidelines start Dec 15.</p></div></article>
+        </div>
+      </section>
+      <section class="panel activity-panel"><div class="panel-heading"><div><span class="section-kicker">LIVE COMMUNITY PULSE</span><h2>Recent activity <span class="live-tag"><i></i> LIVE</span></h2></div><button class="icon-button panel-more" aria-label="More activity options"><svg><use href="#i-more"/></svg></button></div>
+        <div class="activity-feed">
+          <article class="activity-item"><span class="activity-icon activity-green"><svg><use href="#i-check"/></svg></span><div><p><strong>Priya Sharma</strong> paid monthly maintenance</p><small>Flat B-204 <span>·</span> ₹5,000</small><time>2 min ago</time></div></article>
+          <article class="activity-item"><span class="activity-icon activity-blue"><svg><use href="#i-users"/></svg></span><div><p>New resident moved into <strong>Flat C-110</strong></p><small>Block C <span>·</span> Welcome aboard!</small><time>18 min ago</time></div></article>
+          <article class="activity-item"><span class="activity-icon activity-amber"><svg><use href="#i-wrench"/></svg></span><div><p>Ticket <strong>#MT-284</strong> marked in progress</p><small>Lift Issue <span>·</span> Tower B</small><time>34 min ago</time></div></article>
+          <article class="activity-item"><span class="activity-icon activity-violet"><svg><use href="#i-car"/></svg></span><div><p>Visitor checked in for <strong>Flat A-102</strong></p><small>Guest <span>·</span> Delivery</small><time>52 min ago</time></div></article>
+        </div><button class="activity-all">View all activity <span>→</span></button>
+      </section>
+    </div>
+    <footer class="page-footer" id="settings"><span>© 2025 AquaCheck Community Suite</span><span><i></i> All systems operational</span></footer>
+  </div>
+</main>
+<div class="toast-region" id="toast-region" aria-live="polite"></div>
+<div class="modal-backdrop" id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button type="button" class="icon-button modal-close" id="modal-close" aria-label="Close dialog"><svg><use href="#i-close"/></svg></button><div id="modal-content"></div></section></div>
+<script src="js/apartment.js"></script>
+</body>
+</html>
